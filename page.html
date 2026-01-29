@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Posts và Comments</title>
+    <link rel="stylesheet" href="page.css">
+    <script defer src="main.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Quản lý Posts và Comments</h1>
+        
+        <!-- Form thêm/sửa post -->
+        <div class="form-section">
+            <h2>Thêm/Cập nhật Post</h2>
+            <div class="form-group">
+                <label>ID:</label>
+                <input type="text" id="id_txt" placeholder="Để trống để tạo ID mới">           
+            </div>
+            <div class="form-group">
+                <label>Tiêu đề:</label>
+                <input type="text" id="title_txt" placeholder="Nhập tiêu đề">
+            </div>
+            <div class="form-group">
+                <label>Lượt xem:</label>
+                <input type="text" id="views_txt" placeholder="Nhập số lượt xem">
+            </div>
+            <div class="form-group">
+                <input type="submit" value="💾 Lưu" onclick="saveData()">
+                <button onclick="document.getElementById('id_txt').value=''; document.getElementById('title_txt').value=''; document.getElementById('views_txt').value='';">🗑️ Xóa Form</button>
+            </div>
+        </div>
+        
+        <!-- Bảng hiển thị posts -->
+        <h2>Danh sách Posts</h2>
+        <table id="post-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tiêu đề</th>
+                    <th>Lượt xem</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody id="post-body">
+                
+            </tbody>
+        </table>
+        
+        <!-- Phần hiển thị bình luận -->
+        <div id="comments-container" class="hidden">
+            <!-- Nội dung bình luận sẽ được thêm bằng JavaScript -->
+        </div>
+        
+        <!-- Hidden input để lưu ID post hiện tại -->
+        <input type="hidden" id="post-id-display">
+    </div>
+</body>
+</html>
